@@ -16,6 +16,8 @@ def main_menu() -> KB:
         [B(text="📅 Записаться", callback_data="book")],
         [B(text="💰 Цены", callback_data="price"), B(text="🎬 Выступления", callback_data="portfolio")],
         [B(text="📋 Мои записи", callback_data="my"), B(text="📞 Контакты", callback_data="contacts")],
+        [B(text="👩‍🏫 Обо мне", callback_data="about")],
+        [B(text="🔥 Выгодно сейчас", callback_data="offers")],
     ])
 
 

@@ -88,6 +88,18 @@ async def contacts(cb: CallbackQuery):
     await cb.answer()
 
 
+@router.callback_query(F.data == "about")
+async def about(cb: CallbackQuery):
+    await edit(cb, "<b>Обо мне</b>\n\n" + esc(await db.get_setting("about")), kb.back_menu())
+    await cb.answer()
+
+
+@router.callback_query(F.data == "offers")
+async def offers(cb: CallbackQuery):
+    await edit(cb, "<b>Выгодно сейчас</b>\n\n" + esc(await db.get_setting("offers")), kb.back_menu())
+    await cb.answer()
+
+
 # ---------- запись ----------
 @router.callback_query(F.data == "book")
 async def book(cb: CallbackQuery):

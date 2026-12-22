@@ -27,6 +27,8 @@ HELP = """<b>Админ-панель</b>
 /cancel_booking id — отменить запись ученика
 /setwelcome текст — приветствие
 /setcontacts текст — контакты
+/setabout текст — информация о преподавателе
+/setoffers текст — акции и временные предложения
 /setcurrency ₽ — валюта
 /setportfolio ссылка — ссылка «Больше выступлений» (или - чтобы убрать)
 /clearphotos — очистить фото выступлений
@@ -151,6 +153,24 @@ async def setwelcome(m: Message, command: CommandObject):
 @router.message(Command("setcontacts"))
 async def setcontacts(m: Message, command: CommandObject):
     await db.set_setting("contacts", command.args or ""); await m.answer("Готово.")
+
+
+@router.message(Command("setabout"))
+async def setabout(m: Message, command: CommandObject):
+    text = (command.args or "").strip()
+    if not text:
+        return await m.answer("Формат: /setabout Ваш стаж, образование и другая информация.")
+    await db.set_setting("about", text)
+    await m.answer("Информация о преподавателе обновлена.")
+
+
+@router.message(Command("setoffers"))
+async def setoffers(m: Message, command: CommandObject):
+    text = (command.args or "").strip()
+    if not text:
+        return await m.answer("Формат: /setoffers Текст акции или специального предложения.")
+    await db.set_setting("offers", text)
+    await m.answer("Информация об акциях обновлена.")
 
 
 @router.message(Command("setcurrency"))
